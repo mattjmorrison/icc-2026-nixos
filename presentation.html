@@ -111,6 +111,8 @@
 .compare-arrow{ flex:0 0 200px; height:92px; align-self:center; background:var(--navy-alt);
   clip-path:polygon(0 50%,25% 0,25% 28%,75% 28%,75% 0,100% 50%,75% 100%,75% 72%,25% 72%,25% 100%); }
 /* one-way arrow for before -> after */
+.compare .panel.code{ padding:26px 24px 28px; min-width:0; }
+.compare .codeblock{ font-size:19px; padding:18px 20px; }
 .compare-vs{ flex:0 0 auto; align-self:center; font-size:52px; font-weight:900; color:var(--navy-alt); }
 .compare-arrow.one-way{ flex-basis:150px; clip-path:polygon(0 28%,62% 28%,62% 0,100% 50%,62% 100%,62% 72%,0 72%); }
 
@@ -166,6 +168,15 @@
 .codeblock{ margin:0; background:var(--panel); border-left:8px solid var(--blue); border-radius:10px; padding:22px 30px;
   font-family:Consolas,Menlo,monospace; font-size:23px; line-height:1.4; color:var(--navy); white-space:pre; }
 .codeblock .hl{ color:var(--navy-alt); font-weight:700; }
+.codeblock .k{ color:#d6336c; font-weight:700; }
+.codeblock .n{ color:#1a7fc9; }
+.codeblock .f{ color:#0b8a4a; }
+.codeblock .p{ color:#7a5af8; }
+.codeblock .s{ color:#c2570c; }
+.stack{ display:flex; flex-direction:column; gap:14px; }
+.stack .stack-h{ font-size:30px; font-weight:900; margin:0 !important; color:var(--navy); }
+.stack .codeblock + .stack-h{ margin-top:12px !important; }
+.stack .codeblock{ font-size:21px; padding:14px 26px; }
 .code-cap{ margin-top:22px !important; font-size:26px; }
 .t-stem{ width:3px; height:26px; background:var(--gray); }
 .t-ring{ width:112px; height:112px; border-radius:50%; border:12px solid var(--c); background:#fff; box-sizing:border-box;
@@ -493,6 +504,40 @@ html.print-pdf .reveal .pdf-page > section.slide-section{ display:flex !importan
     <aside class="notes"></aside>
   </section>
 
+  <!-- Slide: Imperative JavaScript -->
+  <section class="slide-content">
+    <header class="band"><h2><span class="num gray">2</span>Imperative</h2></header>
+    <div class="body">
+<pre class="codeblock"><span class="k">const</span> numbers = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>];
+<span class="k">const</span> doubled = [];
+<span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; numbers.length; i++) {
+  doubled.<span class="f">push</span>(numbers[i] * <span class="n">2</span>);
+}
+console.<span class="f">log</span>(doubled);</pre>
+    </div>
+    <aside class="notes"></aside>
+  </section>
+
+  <!-- Slide: Declarative JavaScript vs Nix -->
+  <section class="slide-content">
+    <header class="band"><h2><span class="num gray">2</span>Declarative</h2></header>
+    <div class="body">
+      <div class="stack">
+        <h3 class="stack-h">JavaScript</h3>
+<pre class="codeblock"><span class="k">const</span> numbers = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>];
+<span class="k">const</span> doubled =
+  numbers.<span class="f">map</span>(<span class="p">n</span> =&gt; <span class="p">n</span> * <span class="n">2</span>);
+console.<span class="f">log</span>(doubled);</pre>
+        <h3 class="stack-h">Nix</h3>
+<pre class="codeblock"><span class="k">let</span>
+  numbers = [ <span class="n">1</span> <span class="n">2</span> <span class="n">3</span> <span class="n">4</span> <span class="n">5</span> ];
+<span class="k">in</span>
+  <span class="f">map</span> (<span class="p">n</span>: <span class="p">n</span> * <span class="n">2</span>) numbers</pre>
+      </div>
+    </div>
+    <aside class="notes"></aside>
+  </section>
+
   <!-- Slide 9: Demo: Imperative vs. Declarative -->
   <section class="slide-statement demo">
     <svg class="demo-icon" viewBox="0 0 150 150" role="img" aria-label="Terminal"><rect x="8" y="22" width="134" height="106" rx="14" fill="none" stroke="#18b8ee" stroke-width="8"/><path d="M8 50h134" stroke="#18b8ee" stroke-width="8"/><path d="M36 74l22 16-22 16" fill="none" stroke="#18b8ee" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 108h40" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>
@@ -554,6 +599,38 @@ sudo nixos-rebuild switch
             <li>Old values are preserved</li>
           </ul>
         </div>
+      </div>
+    </div>
+    <aside class="notes"></aside>
+  </section>
+
+  <!-- Slide: Mutable JavaScript -->
+  <section class="slide-content">
+    <header class="band"><h2><span class="num blue">3</span>Mutable</h2></header>
+    <div class="body">
+<pre class="codeblock"><span class="k">const</span> settings = { theme: <span class="s">"light"</span>, font: <span class="s">"mono"</span> };
+settings.theme = <span class="s">"dark"</span>;
+console.<span class="f">log</span>(settings);</pre>
+    </div>
+    <aside class="notes"></aside>
+  </section>
+
+  <!-- Slide: Immutable JavaScript vs Nix -->
+  <section class="slide-content">
+    <header class="band"><h2><span class="num blue">3</span>Immutable</h2></header>
+    <div class="body">
+      <div class="stack">
+        <h3 class="stack-h">JavaScript</h3>
+<pre class="codeblock"><span class="k">const</span> settings = { theme: <span class="s">"light"</span>, font: <span class="s">"mono"</span> };
+<span class="k">const</span> newSettings = { ...settings, theme: <span class="s">"dark"</span> };
+console.<span class="f">log</span>(settings);
+console.<span class="f">log</span>(newSettings);</pre>
+        <h3 class="stack-h">Nix</h3>
+<pre class="codeblock"><span class="k">let</span>
+  settings = { theme = <span class="s">"light"</span>; font = <span class="s">"mono"</span>; };
+  newSettings = settings <span class="k">//</span> { theme = <span class="s">"dark"</span>; };
+<span class="k">in</span>
+  [ settings newSettings ]</pre>
       </div>
     </div>
     <aside class="notes"></aside>
@@ -633,12 +710,31 @@ sudo nixos-rebuild switch --rollback
     <aside class="notes"></aside>
   </section>
 
-  <!-- Slide 15: Demo: Non-deterministic vs. Deterministic -->
-  <section class="slide-statement demo">
-    <svg class="demo-icon" viewBox="0 0 150 150" role="img" aria-label="Terminal"><rect x="8" y="22" width="134" height="106" rx="14" fill="none" stroke="#18b8ee" stroke-width="8"/><path d="M8 50h134" stroke="#18b8ee" stroke-width="8"/><path d="M36 74l22 16-22 16" fill="none" stroke="#18b8ee" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 108h40" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>
-    <p class="kicker">Live Demo</p>
-    <h2 class="headline">Non-deterministic vs. Deterministic</h2>
-    <div class="dots-left"><i class="d-red"></i><i class="d-green"></i><i class="d-cyan"></i><i class="d-blue"></i></div>
+  <!-- Slide: Non-deterministic JavaScript -->
+  <section class="slide-content">
+    <header class="band"><h2><span class="num green">4</span>Non-deterministic</h2></header>
+    <div class="body">
+<pre class="codeblock"><span class="k">const</span> greet = <span class="p">name</span> =&gt; <span class="s">`</span><span class="s">Hello, </span><span class="p">${name}</span><span class="s">! It's </span><span class="p">${</span><span class="k">new</span><span class="p"> Date().</span><span class="f">toISOString</span><span class="p">()}</span><span class="s">`</span>;
+console.<span class="f">log</span>(<span class="f">greet</span>(<span class="s">"Matt"</span>));</pre>
+    </div>
+    <aside class="notes"></aside>
+  </section>
+
+  <!-- Slide: Deterministic JavaScript and Nix -->
+  <section class="slide-content">
+    <header class="band"><h2><span class="num green">4</span>Deterministic</h2></header>
+    <div class="body">
+      <div class="stack">
+        <h3 class="stack-h">JavaScript</h3>
+<pre class="codeblock"><span class="k">const</span> greet = (<span class="p">name</span>, <span class="p">timestamp</span>) =&gt; <span class="s">`</span><span class="s">Hello, </span><span class="p">${name}</span><span class="s">! It's </span><span class="p">${timestamp}</span><span class="s">`</span>;
+console.<span class="f">log</span>(<span class="f">greet</span>(<span class="s">"Matt"</span>, <span class="s">"2026-01-01T00:00:00.000Z"</span>));</pre>
+        <h3 class="stack-h">Nix</h3>
+<pre class="codeblock"><span class="k">let</span>
+  greet = <span class="p">name</span>: <span class="p">timestamp</span>: <span class="s">"Hello, </span><span class="p">${name}</span><span class="s">! It's </span><span class="p">${timestamp}</span><span class="s">"</span>;
+<span class="k">in</span>
+  <span class="f">greet</span> <span class="s">"Matt"</span> <span class="s">"2026-01-01T00:00:00Z"</span></pre>
+      </div>
+    </div>
     <aside class="notes"></aside>
   </section>
 
@@ -745,23 +841,6 @@ readlink -f /run/current-system/kernel</code></pre></aside>
 
 
 
-  <!-- Slide: Demo: Nginx Module from GitHub -->
-  <section class="slide-statement demo">
-    <svg class="demo-icon" viewBox="0 0 150 150" role="img" aria-label="Terminal"><rect x="8" y="22" width="134" height="106" rx="14" fill="none" stroke="#18b8ee" stroke-width="8"/><path d="M8 50h134" stroke="#18b8ee" stroke-width="8"/><path d="M36 74l22 16-22 16" fill="none" stroke="#18b8ee" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 108h40" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>
-    <p class="kicker">Live Demo</p>
-    <h2 class="headline">Nginx Module from GitHub</h2>
-    <div class="dots-left"><i class="d-red"></i><i class="d-green"></i><i class="d-cyan"></i><i class="d-blue"></i></div>
-    <aside class="notes"><pre><code># remove ./nginx.nix from imports in configuration.nix
-
-# /etc/nixos/flake.nix
-inputs.nginx.url = "github:mattjmorrison/nixos-nginx-demo-module";
-nginx.nixosModules.default   # in modules
-
-sudo nixos-rebuild switch
-
-curl localhost</code></pre></aside>
-  </section>
-
   <!-- Slide: Modules from git -->
   <section class="slide-content">
     <header class="band"><h2><span class="num green">4</span>Modules from Git</h2></header>
@@ -776,23 +855,27 @@ in {
 }</pre>
       <p class="code-cap">Any git repo can hold a module. Pin the <code>rev</code> and it is still deterministic.</p>
     </div>
-    <aside class="notes"><ul><li>Same module as the flake input demo, no flake required</li><li>A git commit is an explicit input, just like <code>flake.lock</code></li><li>Without <code>rev</code> you get whatever HEAD is today: a hidden input again (and pure/flake evaluation refuses it)</li><li>Share modules across teams: one repo, many machines</li></ul></aside>
+    <aside class="notes"><ul><li>This is what you would do in a <code>configuration.nix</code></li><li>Same module as the flake input demo, no flake required</li><li>A git commit is an explicit input, just like <code>flake.lock</code></li><li>Without <code>rev</code> you get whatever HEAD is today: a hidden input again (and pure/flake evaluation refuses it)</li><li>Share modules across teams: one repo, many machines</li></ul></aside>
   </section>
-  <!-- Slide: Demo: Nginx Module with fetchGit -->
-  <section class="slide-statement demo">
-    <svg class="demo-icon" viewBox="0 0 150 150" role="img" aria-label="Terminal"><rect x="8" y="22" width="134" height="106" rx="14" fill="none" stroke="#18b8ee" stroke-width="8"/><path d="M8 50h134" stroke="#18b8ee" stroke-width="8"/><path d="M36 74l22 16-22 16" fill="none" stroke="#18b8ee" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 108h40" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>
-    <p class="kicker">Live Demo</p>
-    <h2 class="headline">Nginx Module with fetchGit</h2>
-    <div class="dots-left"><i class="d-red"></i><i class="d-green"></i><i class="d-cyan"></i><i class="d-blue"></i></div>
-    <aside class="notes"><pre><code># configuration.nix: swap the local file for the git one
-imports = [ ./git/nginx-fetchgit.nix ];   # was ./nginx.nix
-cat git/nginx-fetchgit.nix
-sudo nixos-rebuild switch
-curl localhost
-# iterate: push a change to the module repo, bump rev, rebuild
-git ls-remote https://github.com/mattjmorrison/nixos-nginx-demo-module HEAD
-sudo nixos-rebuild switch
-nixos-rebuild list-generations   # each rev is its own generation</code></pre></aside>
+  <!-- Slide: Modules from flakes -->
+  <section class="slide-content">
+    <header class="band"><h2><span class="num green">4</span>Modules from Flakes</h2></header>
+    <div class="body">
+<pre class="codeblock" style="font-size:20px">{
+  inputs.nixpkgs.url = <span class="s">"github:NixOS/nixpkgs/nixos-26.05"</span>;
+  <span class="hl">inputs.nginx.url = <span class="s">"github:mattjmorrison/nixos-nginx-demo-module"</span>;</span>
+
+  outputs = { self, nixpkgs, <span class="hl">nginx</span> }: {
+    nixosConfigurations.nixos = <span class="f">nixpkgs.lib.nixosSystem</span> {
+      modules = [
+        ./configuration.nix
+        <span class="hl">nginx.nixosModules.default</span>
+      ];
+    };
+  };
+}</pre>
+    </div>
+    <aside class="notes"></aside>
   </section>
   <!-- Slide: Roadmap, Ops -->
   <section class="slide-content">
@@ -849,22 +932,50 @@ nixos-rebuild list-generations   # each rev is its own generation</code></pre></
     </div>
     <aside class="notes"><ul><li>Example hive: <code>ops/hive.nix</code></li><li>nixos-hardware is just modules, the same idea as the nginx module</li><li>Hydra is what builds the public binary cache (cache.nixos.org)</li></ul></aside>
   </section>
-  <!-- Slide: Demo: Same Config, Another Machine -->
-  <section class="slide-statement demo">
-    <svg class="demo-icon" viewBox="0 0 150 150" role="img" aria-label="Terminal"><rect x="8" y="22" width="134" height="106" rx="14" fill="none" stroke="#18b8ee" stroke-width="8"/><path d="M8 50h134" stroke="#18b8ee" stroke-width="8"/><path d="M36 74l22 16-22 16" fill="none" stroke="#18b8ee" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 108h40" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>
-    <p class="kicker">Live Demo</p>
-    <h2 class="headline">Same Config, Another Machine</h2>
-    <div class="dots-left"><i class="d-red"></i><i class="d-green"></i><i class="d-cyan"></i><i class="d-blue"></i></div>
-    <aside class="notes"><pre><code># 1. Same config, brand new machine: a throwaway VM
-nixos-rebuild build-vm --flake /etc/nixos#nixos
-./result/bin/run-nixos-vm     # curl localhost inside: same nginx page
-# 2. Same config, a real remote host (built here, copied over SSH)
-nixos-rebuild switch --flake /etc/nixos#nixos \
-  --target-host root@other-box
-curl other-box
-# 3. A fleet
-cat ops/hive.nix
-colmena apply</code></pre></aside>
+  <!-- Slide: Build a VM -->
+  <section class="slide-content">
+    <header class="band"><h2><span class="num teal">5</span>Build a VM</h2></header>
+    <div class="body">
+<pre class="codeblock"><span class="f">nixos-rebuild</span> build-vm <span class="p">--flake</span> /etc/nixos#nixos</pre>
+    </div>
+    <aside class="notes"></aside>
+  </section>
+
+  <!-- Slide: Deploy to a remote host -->
+  <section class="slide-content">
+    <header class="band"><h2><span class="num teal">5</span>Deploy to a Remote Host</h2></header>
+    <div class="body">
+<pre class="codeblock"><span class="f">nixos-rebuild</span> switch <span class="p">--flake</span> /etc/nixos#nixos <span class="p">--target-host</span> root@other-box</pre>
+    </div>
+    <aside class="notes"></aside>
+  </section>
+
+  <!-- Slide: Deploy to a fleet -->
+  <section class="slide-content">
+    <header class="band"><h2><span class="num teal">5</span>Deploy to a Fleet</h2></header>
+    <div class="body">
+      <div class="stack" style="gap:8px">
+        <h3 class="stack-h" style="font-size:24px">hive.nix</h3>
+<pre class="codeblock" style="font-size:16px;line-height:1.3;padding:10px 26px">{
+  meta.nixpkgs = <span class="k">import</span> &lt;nixpkgs&gt; { };
+
+  defaults = { ... }: {
+    imports = [ ../git/nginx-fetchgit.nix ];
+    services.openssh.enable = true;
+  };
+
+  web = { ... }: {
+    deployment.targetHost = <span class="s">"web.example.com"</span>;
+  };
+
+  web2 = { ... }: {
+    deployment.targetHost = <span class="s">"web2.example.com"</span>;
+  };
+}</pre>
+<pre class="codeblock" style="padding:10px 26px"><span class="f">colmena</span> apply</pre>
+      </div>
+    </div>
+    <aside class="notes"></aside>
   </section>
   <!-- Slide: Roadmap, Tradeoffs -->
   <section class="slide-content">
@@ -908,20 +1019,24 @@ colmena apply</code></pre></aside>
     </div>
     <aside class="notes"><ul><li>Immutability is why rollbacks work, and why the store grows</li><li>Binaries expect /lib, /usr: use nix-ld, steam-run or package them</li><li>Good fit: servers, fleets, dev machines you rebuild often</li></ul></aside>
   </section>
-  <!-- Slide: Demo: The Cost of Keeping Everything -->
-  <section class="slide-statement demo">
-    <svg class="demo-icon" viewBox="0 0 150 150" role="img" aria-label="Terminal"><rect x="8" y="22" width="134" height="106" rx="14" fill="none" stroke="#18b8ee" stroke-width="8"/><path d="M8 50h134" stroke="#18b8ee" stroke-width="8"/><path d="M36 74l22 16-22 16" fill="none" stroke="#18b8ee" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 108h40" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>
-    <p class="kicker">Live Demo</p>
-    <h2 class="headline">The Cost of Keeping Everything</h2>
-    <div class="dots-left"><i class="d-red"></i><i class="d-green"></i><i class="d-cyan"></i><i class="d-blue"></i></div>
-    <aside class="notes"><pre><code>du -sh /nix/store
-nixos-rebuild list-generations
-nix-store --gc --print-roots | head
-sudo nix-collect-garbage --delete-older-than 7d
-du -sh /nix/store
-sudo nix-store --optimise         # hard-link identical files
-# keep it tidy automatically: configuration.nix
-nix.gc = { automatic = true; options = "--delete-older-than 14d"; };</code></pre></aside>
+  <!-- Slide: The Cost of Keeping Everything -->
+  <section class="slide-content">
+    <header class="band"><h2><span class="num cyan">6</span>The Cost of Keeping Everything</h2></header>
+    <div class="body">
+<div class="stack" style="gap:8px">
+        <h3 class="stack-h" style="font-size:24px">Check the size of the store</h3>
+<pre class="codeblock" style="font-size:19px;padding:10px 26px"><span class="f">du</span> <span class="p">-sh</span> /nix/store</pre>
+        <h3 class="stack-h" style="font-size:24px">Clean up the store</h3>
+<pre class="codeblock" style="font-size:19px;padding:10px 26px"><span class="f">nix-store</span> <span class="p">--gc</span> <span class="p">--print-roots</span> | <span class="f">head</span>
+<span class="f">sudo</span> <span class="f">nix-collect-garbage</span> <span class="p">--delete-older-than</span> 7d
+<span class="f">du</span> <span class="p">-sh</span> /nix/store</pre>
+        <h3 class="stack-h" style="font-size:24px">Deduplicate the store</h3>
+<pre class="codeblock" style="font-size:19px;padding:10px 26px"><span class="f">sudo</span> <span class="f">nix-store</span> <span class="p">--optimise</span></pre>
+        <h3 class="stack-h" style="font-size:24px">Automate it in configuration.nix</h3>
+<pre class="codeblock" style="font-size:19px;padding:10px 26px">nix.gc = { automatic = true; options = <span class="s">"--delete-older-than 14d"</span>; };</pre>
+      </div>
+    </div>
+    <aside class="notes"></aside>
   </section>
   <!-- Slide 27: Thank you / Q&A -->
   <section class="slide-content">
