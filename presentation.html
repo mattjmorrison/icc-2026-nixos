@@ -386,7 +386,7 @@ html.print-pdf .reveal .pdf-page > section.slide-section{ display:flex !importan
     <p class="subtitle">Matthew Morrison &amp; Chase Sunstrom</p>
     <div class="rule-light"></div>
     <div class="dots-right"><i class="d-red"></i><i class="d-green"></i><i class="d-cyan"></i><i class="d-blue big"></i></div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt</p></aside>
   </section>
 
   <!-- Slide 3: About me -->
@@ -409,7 +409,7 @@ html.print-pdf .reveal .pdf-page > section.slide-section{ display:flex !importan
         </div>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt</p></aside>
   </section>
 
   <!-- Slide 3: About me (Chase) -->
@@ -431,7 +431,7 @@ html.print-pdf .reveal .pdf-page > section.slide-section{ display:flex !importan
         </div>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p></aside>
   </section>
 
   <!-- Slide 4: What to expect -->
@@ -447,7 +447,7 @@ html.print-pdf .reveal .pdf-page > section.slide-section{ display:flex !importan
         <div class="t-step dim"><div class="t-bar"></div><div class="t-stem"></div><div class="t-ring">6</div><p class="t-label">Tradeoffs</p></div>
       </div>
     </div>
-    <aside class="notes"><ul><li>Overlapping principles</li></ul></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt</p><ul><li>Overlapping principles</li></ul></aside>
   </section>
 
   <!-- Slide 5: Three things called "Nix" -->
@@ -460,7 +460,7 @@ html.print-pdf .reveal .pdf-page > section.slide-section{ display:flex !importan
         <div class="card"><span class="card-h">Operating System</span><span class="card-t">Linux distribution configured via Nix.</span></div>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt</p></aside>
   </section>
 
   <!-- Slide 7: Roadmap, Declarative -->
@@ -476,7 +476,7 @@ html.print-pdf .reveal .pdf-page > section.slide-section{ display:flex !importan
         <div class="t-step dim"><div class="t-bar"></div><div class="t-stem"></div><div class="t-ring">6</div><p class="t-label">Tradeoffs</p></div>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt</p></aside>
   </section>
 
   <!-- Slide 10: Declarative: say what, not how -->
@@ -501,7 +501,7 @@ html.print-pdf .reveal .pdf-page > section.slide-section{ display:flex !importan
         </div>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p></aside>
   </section>
 
   <!-- Slide: Imperative JavaScript -->
@@ -515,7 +515,7 @@ html.print-pdf .reveal .pdf-page > section.slide-section{ display:flex !importan
 }
 console.<span class="f">log</span>(doubled);</pre>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p></aside>
   </section>
 
   <!-- Slide: Declarative JavaScript vs Nix -->
@@ -535,7 +535,7 @@ console.<span class="f">log</span>(doubled);</pre>
   <span class="f">map</span> (<span class="p">n</span>: <span class="p">n</span> * <span class="n">2</span>) numbers</pre>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p></aside>
   </section>
 
   <!-- Slide 9: Demo: Imperative vs. Declarative -->
@@ -544,7 +544,7 @@ console.<span class="f">log</span>(doubled);</pre>
     <p class="kicker">Live Demo</p>
     <h2 class="headline">Imperative vs. Declarative</h2>
     <div class="dots-left"><i class="d-red"></i><i class="d-green"></i><i class="d-cyan"></i><i class="d-blue"></i></div>
-    <aside class="notes"><p>Debian</p><pre><code>podman run -it --rm -p 8081:80 debian:ready
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt</p><p>Debian</p><pre><code>podman run -it --rm -p 8081:80 debian:ready
 
 # do snap
 
@@ -576,7 +576,7 @@ sudo nixos-rebuild switch
         <div class="t-step dim"><div class="t-bar"></div><div class="t-stem"></div><div class="t-ring">6</div><p class="t-label">Tradeoffs</p></div>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt</p></aside>
   </section>
 
   <!-- Slide 11: Immutable -->
@@ -601,7 +601,7 @@ sudo nixos-rebuild switch
         </div>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p></aside>
   </section>
 
   <!-- Slide: Mutable JavaScript -->
@@ -612,7 +612,7 @@ sudo nixos-rebuild switch
 settings.theme = <span class="s">"dark"</span>;
 console.<span class="f">log</span>(settings);</pre>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p></aside>
   </section>
 
   <!-- Slide: Immutable JavaScript vs Nix -->
@@ -633,7 +633,7 @@ console.<span class="f">log</span>(newSettings);</pre>
   [ settings newSettings ]</pre>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p></aside>
   </section>
 
   <!-- Slide 12: Demo: Mutable vs. Immutable -->
@@ -642,7 +642,7 @@ console.<span class="f">log</span>(newSettings);</pre>
     <p class="kicker">Live Demo</p>
     <h2 class="headline">Mutable vs. Immutable</h2>
     <div class="dots-left"><i class="d-red"></i><i class="d-green"></i><i class="d-cyan"></i><i class="d-blue"></i></div>
-    <aside class="notes"><p>Debian</p><pre><code>nginx -s quit
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt</p><p>Debian</p><pre><code>nginx -s quit
 apt remove -y nginx
 apt autoremove -y
 
@@ -678,7 +678,7 @@ sudo nixos-rebuild switch --rollback
         <div class="t-step dim"><div class="t-bar"></div><div class="t-stem"></div><div class="t-ring">6</div><p class="t-label">Tradeoffs</p></div>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt</p></aside>
   </section>
 
   <!-- Slide 21: Deterministic: same input, same output -->
@@ -707,7 +707,7 @@ sudo nixos-rebuild switch --rollback
         </div>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p></aside>
   </section>
 
   <!-- Slide: Non-deterministic JavaScript -->
@@ -717,7 +717,7 @@ sudo nixos-rebuild switch --rollback
 <pre class="codeblock"><span class="k">const</span> greet = <span class="p">name</span> =&gt; <span class="s">`</span><span class="s">Hello, </span><span class="p">${name}</span><span class="s">! It's </span><span class="p">${</span><span class="k">new</span><span class="p"> Date().</span><span class="f">toISOString</span><span class="p">()}</span><span class="s">`</span>;
 console.<span class="f">log</span>(<span class="f">greet</span>(<span class="s">"Matt"</span>));</pre>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p></aside>
   </section>
 
   <!-- Slide: Deterministic JavaScript and Nix -->
@@ -735,7 +735,7 @@ console.<span class="f">log</span>(<span class="f">greet</span>(<span class="s">
   <span class="f">greet</span> <span class="s">"Matt"</span> <span class="s">"2026-01-01T00:00:00Z"</span></pre>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p></aside>
   </section>
 
   <!-- Slide 16: nixpkgs -->
@@ -762,7 +762,7 @@ console.<span class="f">log</span>(<span class="f">greet</span>(<span class="s">
         </div>
       </div>
     </div>
-    <aside class="notes"><ol><li>Install NixOS</li><li>Automatically subscribes to a channel (hidden input)</li><li>Packages come from that channel's nixpkgs snapshot</li><li>The channel is a moving pointer: update it and you get a newer snapshot</li><li>Non-deterministic: the same config doesn't run the same on every machine, it depends on the channel each machine is subscribed to</li></ol></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt</p><ol><li>Install NixOS</li><li>Automatically subscribes to a channel (hidden input)</li><li>Packages come from that channel's nixpkgs snapshot</li><li>The channel is a moving pointer: update it and you get a newer snapshot</li><li>Non-deterministic: the same config doesn't run the same on every machine, it depends on the channel each machine is subscribed to</li></ol></aside>
   </section>
 
   <!-- Slide 17: Flakes -->
@@ -787,7 +787,7 @@ console.<span class="f">log</span>(<span class="f">greet</span>(<span class="s">
         </div>
       </div>
     </div>
-    <aside class="notes"><ul><li>Replaces the default channel subscription(s)</li><li>Inputs are declared in <code>flake.nix</code>: hidden input becomes explicit input</li><li><code>flake.lock</code> pins the exact commit (sha) of each input</li><li>Builds use the lock, not the machine's channels</li></ul></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt</p><ul><li>Replaces the default channel subscription(s)</li><li>Inputs are declared in <code>flake.nix</code>: hidden input becomes explicit input</li><li><code>flake.lock</code> pins the exact commit (sha) of each input</li><li>Builds use the lock, not the machine's channels</li></ul></aside>
   </section>
 
   <!-- Slide 18: Demo: Deterministic NixOS with Flakes -->
@@ -796,7 +796,7 @@ console.<span class="f">log</span>(<span class="f">greet</span>(<span class="s">
     <p class="kicker">Live Demo</p>
     <h2 class="headline">Deterministic NixOS with Flakes</h2>
     <div class="dots-left"><i class="d-red"></i><i class="d-green"></i><i class="d-cyan"></i><i class="d-blue"></i></div>
-    <aside class="notes"><pre><code>sudo cp first/flake.lock flake.lock
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt</p><pre><code>sudo cp first/flake.lock flake.lock
 
 sudo nixos-rebuild switch
 
@@ -836,7 +836,7 @@ readlink -f /run/current-system/kernel</code></pre></aside>
         </div>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt</p></aside>
   </section>
 
 
@@ -855,7 +855,7 @@ in {
 }</pre>
       <p class="code-cap">Any git repo can hold a module. Pin the <code>rev</code> and it is still deterministic.</p>
     </div>
-    <aside class="notes"><ul><li>This is what you would do in a <code>configuration.nix</code></li><li>Same module as the flake input demo, no flake required</li><li>A git commit is an explicit input, just like <code>flake.lock</code></li><li>Without <code>rev</code> you get whatever HEAD is today: a hidden input again (and pure/flake evaluation refuses it)</li><li>Share modules across teams: one repo, many machines</li></ul></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt</p><ul><li>This is what you would do in a <code>configuration.nix</code></li><li>Same module as the flake input demo, no flake required</li><li>A git commit is an explicit input, just like <code>flake.lock</code></li><li>Without <code>rev</code> you get whatever HEAD is today: a hidden input again (and pure/flake evaluation refuses it)</li><li>Share modules across teams: one repo, many machines</li></ul></aside>
   </section>
   <!-- Slide: Modules from flakes -->
   <section class="slide-content">
@@ -875,7 +875,7 @@ in {
   };
 }</pre>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt</p></aside>
   </section>
   <!-- Slide: Roadmap, Ops -->
   <section class="slide-content">
@@ -890,7 +890,7 @@ in {
         <div class="t-step dim"><div class="t-bar"></div><div class="t-stem"></div><div class="t-ring">6</div><p class="t-label">Tradeoffs</p></div>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt</p></aside>
   </section>
   <!-- Slide: Ops -->
   <section class="slide-content">
@@ -916,7 +916,7 @@ in {
         </div>
       </div>
     </div>
-    <aside class="notes"><ul><li>Everything so far was one laptop; the same ideas scale to a fleet</li><li>The build is the artifact: <code>nix copy</code> ships exact store paths</li><li>No drift: hosts converge on the config, not on a history of commands</li></ul></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p><ul><li>Everything so far was one laptop; the same ideas scale to a fleet</li><li>The build is the artifact: <code>nix copy</code> ships exact store paths</li><li>No drift: hosts converge on the config, not on a history of commands</li></ul></aside>
   </section>
   <!-- Slide: Ops tools -->
   <section class="slide-content">
@@ -930,7 +930,7 @@ in {
         <dt>Hydra</dt><dd>Nix's CI server: builds and caches every commit</dd>
       </dl>
     </div>
-    <aside class="notes"><ul><li>Example hive: <code>ops/hive.nix</code></li><li>nixos-hardware is just modules, the same idea as the nginx module</li><li>Hydra is what builds the public binary cache (cache.nixos.org)</li></ul></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p><ul><li>Example hive: <code>ops/hive.nix</code></li><li>nixos-hardware is just modules, the same idea as the nginx module</li><li>Hydra is what builds the public binary cache (cache.nixos.org)</li></ul></aside>
   </section>
   <!-- Slide: Build a VM -->
   <section class="slide-content">
@@ -938,7 +938,7 @@ in {
     <div class="body">
 <pre class="codeblock"><span class="f">nixos-rebuild</span> build-vm <span class="p">--flake</span> /etc/nixos#nixos</pre>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p></aside>
   </section>
 
   <!-- Slide: Deploy to a remote host -->
@@ -947,7 +947,7 @@ in {
     <div class="body">
 <pre class="codeblock"><span class="f">nixos-rebuild</span> switch <span class="p">--flake</span> /etc/nixos#nixos <span class="p">--target-host</span> root@other-box</pre>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p></aside>
   </section>
 
   <!-- Slide: Deploy to a fleet -->
@@ -975,7 +975,7 @@ in {
 <pre class="codeblock" style="padding:10px 26px"><span class="f">colmena</span> apply</pre>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p></aside>
   </section>
   <!-- Slide: Roadmap, Tradeoffs -->
   <section class="slide-content">
@@ -990,7 +990,7 @@ in {
         <div class="t-step on"><div class="t-bar"></div><div class="t-stem"></div><div class="t-ring">6</div><p class="t-label">Tradeoffs</p></div>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p></aside>
   </section>
   <!-- Slide: Tradeoffs -->
   <section class="slide-content">
@@ -1017,7 +1017,7 @@ in {
         </div>
       </div>
     </div>
-    <aside class="notes"><ul><li>Immutability is why rollbacks work, and why the store grows</li><li>Binaries expect /lib, /usr: use nix-ld, steam-run or package them</li><li>Good fit: servers, fleets, dev machines you rebuild often</li></ul></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p><ul><li>Immutability is why rollbacks work, and why the store grows</li><li>Binaries expect /lib, /usr: use nix-ld, steam-run or package them</li><li>Good fit: servers, fleets, dev machines you rebuild often</li></ul></aside>
   </section>
   <!-- Slide: The Cost of Keeping Everything -->
   <section class="slide-content">
@@ -1036,7 +1036,7 @@ in {
 <pre class="codeblock" style="font-size:19px;padding:10px 26px">nix.gc = { automatic = true; options = <span class="s">"--delete-older-than 14d"</span>; };</pre>
       </div>
     </div>
-    <aside class="notes"></aside>
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Chase</p></aside>
   </section>
   <!-- Slide 27: Thank you / Q&A -->
   <section class="slide-content">
@@ -1061,7 +1061,7 @@ in {
         </figure>
       </div>
     </div>
-    <aside class="notes"><pre><code>sudo nix-collect-garbage -d
+    <aside class="notes"><p class="speaker-name" style="font-size:2.4em;font-weight:900;margin:0 0 .4em">Matt &amp; Chase</p><pre><code>sudo nix-collect-garbage -d
 
 sudo nix-env --switch-generation 42 --profile /nix/var/nix/profiles/system
 sudo /nix/var/nix/profiles/system/bin/switch-to-configuration switch</code></pre></aside>
